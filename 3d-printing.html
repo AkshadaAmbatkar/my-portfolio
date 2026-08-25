@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Akshada's 3D Printing Fablab Learning Journey">
+
+    <title>3D Printing | Akshada Fablab Journey</title>
+
+
+    <style>
+
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        header {
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(23, 32, 51, 0.96);
+
+            backdrop-filter: blur(10px);
+
+            color: white;
+
+            padding: 18px 8%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        header h2 {
+            font-size: 20px;
+        }
+
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+
+        nav a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+
+            min-height: 650px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 70px 8%;
+
+            background:
+
+                linear-gradient(
+
+                    135deg,
+
+                    rgba(15, 23, 42, 0.92),
+
+                    rgba(37, 99, 235, 0.85)
+
+                ),
+
+                url("../assets/3dprinting-main.jpg");
+
+            background-size: cover;
+
+            background-position: center;
+
+            color: white;
+        }
+
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+
+        .tag {
+
+            display: inline-block;
+
+            padding: 8px 16px;
+
+            border: 1px solid rgba(255,255,255,0.4);
+
+            border-radius: 50px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+        }
+
+
+        .hero h1 {
+
+            font-size: clamp(45px, 7vw, 85px);
+
+            line-height: 1.05;
+
+            margin: 25px 0;
+
+            letter-spacing: -3px;
+        }
+
+
+        .hero p {
+
+            max-width: 750px;
+
+            font-size: 20px;
+
+            color: #dbeafe;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .button {
+
+            display: inline-block;
+
+            padding: 14px 25px;
+
+            background: #ffffff;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            margin-right: 10px;
+        }
+
+
+        .button:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.2);
+        }
+
+
+        .button.blue {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        /* =========================
+           HERO INFO
+        ========================= */
+
+        .hero-info {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-top: 40px;
+        }
+
+
+        .info-box {
+
+            background: rgba(255,255,255,0.12);
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            backdrop-filter: blur(10px);
+
+            padding: 18px 25px;
+
+            border-radius: 12px;
+        }
+
+
+        .info-box strong {
+
+            display: block;
+
+            font-size: 12px;
+
+            color: #bfdbfe;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+
+            padding: 90px 8%;
+
+            max-width: 1400px;
+
+            margin: auto;
+        }
+
+
+        .section-title {
+
+            margin-bottom: 45px;
+        }
+
+
+        .section-title span {
+
+            color: #2563eb;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            font-size: 13px;
+        }
+
+
+        .section-title h2 {
+
+            font-size: 42px;
+
+            margin-top: 8px;
+        }
+
+
+        .section-title p {
+
+            max-width: 700px;
+
+            color: #647084;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================
+           OVERVIEW
+        ========================= */
+
+        .overview {
+
+            display: grid;
+
+            grid-template-columns: 1.3fr 0.7fr;
+
+            gap: 30px;
+        }
+
+
+        .overview-card {
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 40px rgba(0,0,0,0.07);
+
+            border: 1px solid #e5e7eb;
+        }
+
+
+        .overview-card h3 {
+
+            margin-bottom: 15px;
+
+            font-size: 23px;
+        }
+
+
+        .overview-card p {
+
+            color: #647084;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           SKILL TAGS
+        ========================= */
+
+        .skills {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+
+        .skills span {
+
+            padding: 8px 14px;
+
+            background: #eef4ff;
+
+            color: #2563eb;
+
+            border-radius: 50px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           4 DAY TIMELINE
+        ========================= */
+
+        .timeline {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+
+            margin: 40px 0;
+        }
+
+
+        .timeline a {
+
+            text-decoration: none;
+
+            text-align: center;
+
+            padding: 18px 5px;
+
+            background: white;
+
+            color: #172033;
+
+            border-radius: 10px;
+
+            border: 1px solid #e5e7eb;
+
+            transition: 0.3s;
+        }
+
+
+        .timeline a:hover {
+
+            background: #2563eb;
+
+            color: white;
+
+            transform: translateY(-5px);
+        }
+
+
+        .timeline strong {
+
+            display: block;
+
+            font-size: 20px;
+        }
+
+
+        .timeline small {
+
+            font-size: 11px;
+        }
+
+
+        /* =========================
+           DAY CARD
+        ========================= */
+
+        .day-card {
+
+            background: white;
+
+            margin-bottom: 30px;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            border: 1px solid #e5e7eb;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.06);
+
+            transition: 0.3s;
+        }
+
+
+        .day-card:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.1);
+        }
+
+
+        /* DAY HEADER */
+
+        .day-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            padding: 30px;
+
+            cursor: pointer;
+
+            background:
+
+                linear-gradient(
+
+                    135deg,
+
+                    #172033,
+
+                    #263b63
+
+                );
+
+            color: white;
+        }
+
+
+        .day-number {
+
+            min-width: 80px;
+
+            height: 80px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            background: #2563eb;
+
+            font-weight: bold;
+        }
+
+
+        .day-number small {
+            font-size: 10px;
+        }
+
+
+        .day-number strong {
+
+            font-size: 28px;
+
+            line-height: 1;
+        }
+
+
+        .day-title {
+
+            flex: 1;
+        }
+
+
+        .day-title h3 {
+
+            font-size: 25px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .day-title p {
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+        }
+
+
+        .arrow {
+
+            font-size: 25px;
+
+            transition: 0.3s;
+        }
+
+
+        .day-card.active .arrow {
+
+            transform: rotate(180deg);
+        }
+
+
+        /* =========================
+           DAY CONTENT
+        ========================= */
+
+        .day-content {
+
+            display: none;
+
+            padding: 35px;
+        }
+
+
+        .day-card.active .day-content {
+
+            display: block;
+
+            animation: showContent 0.4s ease;
+        }
+
+
+        @keyframes showContent {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(-10px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =========================
+           DAY GRID
+        ========================= */
+
+        .day-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .learning-box {
+
+            padding: 22px;
+
+            background: #f7f9fc;
+
+            border-radius: 15px;
+
+            border-left: 4px solid #2563eb;
+        }
+
+
+        .learning-box h4 {
+
+            color: #2563eb;
+
+            margin-bottom: 8px;
+        }
+
+
+        .learning-box p {
+
+            color: #647084;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           IMAGE GALLERY
+        ========================= */
+
+        .gallery-title {
+
+            margin-bottom: 15px;
+
+            font-size: 18px;
+        }
+
+
+        .gallery {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .gallery img {
+
+            width: 100%;
+
+            height: 300px;
+
+            object-fit: contain;
+
+            background: #f1f4f8;
+
+            padding: 8px;
+
+            border-radius: 14px;
+
+            cursor: pointer;
+
+            transition: 0.4s;
+        }
+
+
+        .gallery img:hover {
+
+            transform: scale(1.03);
+
+            filter: brightness(0.85);
+        }
+
+
+        /* =========================
+           LEARNING OUTCOME
+        ========================= */
+
+        .outcome {
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            background: #eef4ff;
+
+            border-radius: 15px;
+        }
+
+
+        .outcome h4 {
+
+            color: #2563eb;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           PROJECT
+        ========================= */
+
+        .project {
+
+            display: flex;
+
+            width: 100%;
+
+            min-height: 490px;
+
+            background: white;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 50px rgba(20, 30, 50, 0.10);
+        }
+
+
+        .project-image {
+
+            width: 50%;
+
+            min-height: 490px;
+
+            overflow: hidden;
+
+            border-radius: 24px 0 0 24px;
+
+            display: flex;
+
+            align-items: stretch;
+
+            justify-content: stretch;
+        }
+
+
+        .project-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            min-height: 490px;
+
+            display: block;
+
+            object-fit: contain;
+
+            background: #f1f4f8;
+
+            padding: 10px;
+
+            cursor: pointer;
+
+            transition: transform 0.4s ease;
+        }
+
+
+        .project-image img:hover {
+
+            transform: scale(1.03);
+        }
+
+
+        .project-content {
+
+            width: 50%;
+
+            padding: 70px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+
+        .project-content h3 {
+
+            font-size: 30px;
+
+            margin: 15px 0;
+        }
+
+
+        .project-content p {
+
+            color: #647084;
+        }
+
+
+        /* =========================
+           REFLECTION
+        ========================= */
+
+        .reflection {
+
+            background:
+
+                linear-gradient(
+
+                    135deg,
+
+                    #172033,
+
+                    #263b63
+
+                );
+
+            color: white;
+
+            padding: 50px;
+
+            border-radius: 25px;
+        }
+
+
+        .reflection h2 {
+
+            font-size: 35px;
+
+            margin: 15px 0;
+        }
+
+
+        .reflection p {
+
+            color: #cbd5e1;
+
+            max-width: 900px;
+        }
+
+
+        /* =========================
+           LIGHTBOX
+        ========================= */
+
+        .lightbox {
+
+            display: none;
+
+            position: fixed;
+
+            z-index: 5000;
+
+            inset: 0;
+
+            background: rgba(0,0,0,0.9);
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px;
+        }
+
+
+        .lightbox.active {
+
+            display: flex;
+        }
+
+
+        .lightbox img {
+
+            max-width: 90%;
+
+            max-height: 85vh;
+
+            border-radius: 10px;
+        }
+
+
+        .close {
+
+            position: absolute;
+
+            top: 20px;
+
+            right: 30px;
+
+            color: white;
+
+            font-size: 45px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            padding: 40px;
+
+            background: #111827;
+
+            color: #9ca3af;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 900px) {
+
+            nav {
+                display: none;
+            }
+
+
+            .overview,
+            .project {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .project {
+
+                display: block;
+            }
+
+
+            .project-image,
+            .project-content {
+
+                width: 100%;
+            }
+
+
+            .project-image {
+
+                border-radius: 24px 24px 0 0;
+            }
+
+
+            .timeline {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .gallery {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .hero {
+
+                padding: 60px 6%;
+            }
+
+
+            .section {
+
+                padding: 60px 6%;
+            }
+
+
+            .hero h1 {
+
+                font-size: 45px;
+            }
+
+
+            .day-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .gallery {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .timeline {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .day-header {
+
+                padding: 20px;
+            }
+
+
+            .day-number {
+
+                min-width: 60px;
+
+                height: 60px;
+            }
+
+
+            .day-title h3 {
+
+                font-size: 19px;
+            }
+
+
+            .project-content {
+
+                padding: 35px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+    <h2>Akshada | Fablab</h2>
+
+    <nav>
+
+        <a href="#overview">Overview</a>
+
+        <a href="#journey">Journey</a>
+
+        <a href="#project">Project</a>
+
+        <a href="#reflection">Reflection</a>
+
+        <a href="index.html">Portfolio</a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">
+            FABLAB MODULE 04
+        </span>
+
+
+        <h1>
+            3D Printing
+        </h1>
+
+
+        <p>
+
+            A complete documentation of my 4-day journey
+            into 3D printing — from understanding the basics
+            and printer components to preparing a model,
+            slicing it and producing a physical object.
+
+        </p>
+
+
+        <a href="#journey" class="button">
+
+            Explore My Journey ↓
+
+        </a>
+
+
+        <a href="index.html" class="button blue">
+
+            ← Back to Portfolio
+
+        </a>
+
+
+
+        <div class="hero-info">
+
+
+            <div class="info-box">
+
+                <strong>Duration</strong>
+
+                4 Days
+
+            </div>
+
+
+            <div class="info-box">
+
+                <strong>Technology</strong>
+
+                3D Printing
+
+            </div>
+
+
+            <div class="info-box">
+
+                <strong>Focus</strong>
+
+                Additive Manufacturing
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= OVERVIEW ================= -->
+
+<section class="section" id="overview">
+
+
+    <div class="section-title">
+
+        <span>01 — MODULE OVERVIEW</span>
+
+
+        <h2>
+            My 3D Printing Journey
+        </h2>
+
+
+        <p>
+
+            This module introduced me to the fundamentals
+            of 3D printing and helped me understand how a
+            digital design can be converted into a physical
+            three-dimensional object.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="overview">
+
+
+        <div class="overview-card">
+
+
+            <h3>
+                What I Explored
+            </h3>
+
+
+            <p>
+
+                I started by understanding the concept of
+                additive manufacturing and the working principle
+                of a 3D printer.
+
+            </p>
+
+
+            <p>
+
+                I learned about printer components, filament,
+                print bed, nozzle, extruder and the overall
+                printing process.
+
+            </p>
+
+
+            <p>
+
+                I then learned how to prepare a 3D model,
+                use slicing software and select suitable
+                printing parameters.
+
+            </p>
+
+
+            <p>
+
+                Finally, I observed the printing process and
+                understood how the final physical object is
+                produced layer by layer.
+
+            </p>
+
+
+            <div class="skills">
+
+                <span>3D Printing</span>
+
+                <span>FDM</span>
+
+                <span>PLA</span>
+
+                <span>Slicing</span>
+
+                <span>G-Code</span>
+
+                <span>3D Modelling</span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="overview-card">
+
+
+            <h3>
+                Module Goals
+            </h3>
+
+
+            <p>
+                ✓ Understand 3D printing technology
+            </p>
+
+
+            <p>
+                ✓ Learn printer components
+            </p>
+
+
+            <p>
+                ✓ Understand different printing materials
+            </p>
+
+
+            <p>
+                ✓ Prepare a model for printing
+            </p>
+
+
+            <p>
+                ✓ Understand slicing parameters
+            </p>
+
+
+            <p>
+                ✓ Produce a physical 3D printed object
+            </p>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= TIMELINE ================= -->
+
+<section class="section" id="journey">
+
+
+    <div class="section-title">
+
+
+        <span>02 — LEARNING TIMELINE</span>
+
+
+        <h2>
+            My 4-Day Progress
+        </h2>
+
+
+        <p>
+
+            Click on a day to jump directly to its
+            detailed learning record.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="timeline">
+
+
+        <a href="#day1">
+
+            <strong>01</strong>
+
+            <small>Basics</small>
+
+        </a>
+
+
+        <a href="#day2">
+
+            <strong>02</strong>
+
+            <small>Printer</small>
+
+        </a>
+
+
+        <a href="#day3">
+
+            <strong>03</strong>
+
+            <small>Slicing</small>
+
+        </a>
+
+
+        <a href="#day4">
+
+            <strong>04</strong>
+
+            <small>Printing</small>
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- ================= DAY 1 ================= -->
+
+    <article class="day-card active" id="day1">
+
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>01</strong>
+
+            </div>
+
+
+            <div class="day-title">
+
+
+                <h3>
+                    Introduction to 3D Printing
+                </h3>
+
+
+                <p>
+                    Understanding additive manufacturing and 3D printing basics
+                </p>
+
+            </div>
+
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+
+        <div class="day-content">
+
+
+            <div class="day-grid">
+
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+
+                        I learned about 3D printing and additive
+                        manufacturing and understood how objects
+                        can be created layer by layer.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+
+                        Studied different types of 3D printing
+                        technologies and observed the basic
+                        working of an FDM 3D printer.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+
+                        3D Printer, PLA Filament,
+                        Computer and 3D modelling software.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+
+                        Observed the printer components and
+                        understood the complete basic workflow
+                        of a 3D printing machine.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <h3 class="gallery-title">
+
+                📸 Day 01 — Learning Images
+
+            </h3>
+
+
+
+            <div class="gallery">
+
+
+                <img
+
+                    src="../assets/3d1.jpeg"
+
+                    alt="Day 1 3D printing learning"
+
+                    onclick="openImage(this.src)"
+
+                >
+                 <img
+
+                    src="../assets/3d2.jpeg"
+
+                    alt="Day 1 3D printing learning"
+
+                    onclick="openImage(this.src)"
+
+                >
+
+
+
+            </div>
+
+
+
+            <div class="outcome">
+
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+
+                <p>
+
+                    I understood the basic concept of
+                    additive manufacturing and how 3D
+                    printers create physical objects
+                    layer by layer.
+
+                </p>
+
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 2 ================= -->
+
+    <article class="day-card" id="day2">
+
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>02</strong>
+
+            </div>
+
+
+            <div class="day-title">
+
+
+                <h3>
+                    3D Printer Components and Materials
+                </h3>
+
+
+                <p>
+
+                    Understanding printer parts, filament
+                    and the printing mechanism
+
+                </p>
+
+            </div>
+
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+
+        <div class="day-content">
+
+
+            <div class="day-grid">
+
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+
+                        I learned about the important components
+                        of a 3D printer such as nozzle, extruder,
+                        print bed, motors and filament spool.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+
+                        Observed the printer and understood the
+                        function of different components involved
+                        in the printing process.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="learning-box">
+
+                    <h4>Materials</h4>
+
+                    <p>
+
+                        Learned about 3D printing filaments and
+                        understood the basic use of PLA material
+                        for printing.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+
+                        Observed filament loading, print bed
+                        preparation and basic printer setup.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <h3 class="gallery-title">
+
+                📸 Day 02 — Learning Images
+
+            </h3>
+
+
+
+            <div class="gallery">
+
+
+                <img
+
+                    src="../assets/3d3.jpeg"
+
+                    alt="Day 2 3D printer components"
+
+                    onclick="openImage(this.src)"
+
+                >
+
+
+            </div>
+
+
+
+            <div class="outcome">
+
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+
+                <p>
+
+                    I gained practical knowledge about the
+                    important parts of a 3D printer and
+                    understood their role in producing
+                    a printed object.
+
+                </p>
+
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 3 ================= -->
+
+    <article class="day-card" id="day3">
+
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>03</strong>
+
+            </div>
+
+
+            <div class="day-title">
+
+
+                <h3>
+                    3D Model Preparation and Slicing
+                </h3>
+
+
+                <p>
+
+                    Preparing the digital model and
+                    generating printable instructions
+
+                </p>
+
+            </div>
+
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+
+        <div class="day-content">
+
+
+            <div class="day-grid">
+
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+
+                        I learned how a digital 3D model is
+                        prepared for printing using slicing
+                        software.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+
+                        Imported a 3D model into slicing software
+                        and explored different printing settings.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="learning-box">
+
+                    <h4>Printing Parameters</h4>
+
+                    <p>
+
+                        Studied layer height, infill, print speed,
+                        nozzle temperature and bed temperature.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+
+                        Generated the sliced file and understood
+                        how G-code provides instructions to
+                        the 3D printer.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <h3 class="gallery-title">
+
+                📸 Day 03 — Learning Images
+
+            </h3>
+
+
+
+            <div class="gallery">
+
+
+                <img
+
+                    src="../assets/3d4.png"
+
+                    alt="Day 3 slicing activity"
+
+                    onclick="openImage(this.src)"
+
+                >
+
+
+            </div>
+
+
+
+            <div class="outcome">
+
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+
+                <p>
+
+                    I learned how to convert a digital model
+                    into printable layers and understood how
+                    slicing parameters influence the final
+                    print quality.
+
+                </p>
+
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 4 ================= -->
+
+    
+
+
+
+<!-- ================= PROJECT ================= -->
+
+<section class="section" id="project">
+
+
+    <div class="section-title">
+
+
+        <span>03 — PROJECT</span>
+
+
+        <h2>
+             3D Printing Project in Fablab
+        </h2>
+
+    </div>
+
+
+
+    <div class="project">
+
+
+        <div class="project-image">
+
+
+            <img
+
+                src="../assets/3dprinting-project.png"
+
+                alt="3D printing project"
+
+                onclick="openImage(this.src)"
+
+            >
+
+
+        </div>
+
+
+
+        <div class="project-content">
+
+
+            <h3>
+
+                My 3D Printed Object
+
+            </h3>
+
+
+            <p>
+
+                As part of this module, I applied the
+                concepts learned during the four days to
+                prepare and produce a physical 3D printed
+                object.
+
+            </p>
+
+
+            <div class="skills">
+
+                <span>3D Printing</span>
+
+                <span>FDM</span>
+
+                <span>PLA</span>
+
+                <span>Slicing</span>
+
+                <span>G-Code</span>
+
+            </div>
+
+
+            <br>
+
+
+            <p>
+
+                <strong>My Contribution:</strong>
+
+                Prepared the model, understood the printing
+                parameters, observed the printing process
+                and analyzed the final output.
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LEARNING OUTCOMES ================= -->
+
+<section class="section">
+
+
+    <div class="section-title">
+
+
+        <span>04 — FINAL OUTCOMES</span>
+
+
+        <h2>
+            What I Gained
+        </h2>
+
+    </div>
+
+
+
+    <div class="overview">
+
+
+        <div class="overview-card">
+
+
+            <h3>
+                Technical Knowledge
+            </h3>
+
+
+            <p>
+
+                Developed an understanding of 3D printing,
+                FDM technology, printer components,
+                materials and printing parameters.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="overview-card">
+
+
+            <h3>
+                Practical Skills
+            </h3>
+
+
+            <p>
+
+                Gained practical experience in preparing
+                models, slicing them and observing
+                the printing process.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="overview-card">
+
+
+            <h3>
+                Problem Solving
+            </h3>
+
+
+            <p>
+
+                Learned the importance of selecting suitable
+                parameters and identifying possible issues
+                during the printing process.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="overview-card">
+
+
+            <h3>
+                Project Experience
+            </h3>
+
+
+            <p>
+
+                Successfully applied the concepts learned
+                to create a physical 3D printed object.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= REFLECTION ================= -->
+
+<section class="section" id="reflection">
+
+
+    <div class="reflection">
+
+
+        <span class="tag">
+            MY REFLECTION
+        </span>
+
+
+        <h2>
+            My 3D Printing Experience
+        </h2>
+
+
+        <p>
+
+            The 3D Printing module was an important part
+            of my Fablab journey. It helped me understand
+            how a digital design can be transformed into
+            a physical object using additive manufacturing.
+
+        </p>
+
+
+        <br>
+
+
+        <p>
+
+            I learned about the working of an FDM printer,
+            printer components, filament materials,
+            slicing software and printing parameters.
+
+        </p>
+
+
+        <br>
+
+
+        <p>
+
+            The practical experience helped me understand
+            the importance of accuracy, proper preparation
+            and parameter selection during 3D printing.
+
+        </p>
+
+
+        <br>
+
+
+        <p>
+
+            <strong>
+
+                ✦ This module improved my confidence in
+                working with digital fabrication technologies.
+
+            </strong>
+
+        </p>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LIGHTBOX ================= -->
+
+<div class="lightbox"
+
+     id="lightbox"
+
+     onclick="closeImage()">
+
+
+    <span class="close">
+        ×
+    </span>
+
+
+    <img
+
+        id="lightboxImage"
+
+        src=""
+
+        alt="Enlarged 3D printing image"
+
+    >
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+
+    <p>
+
+        © 2026 Akshada Santosh Ambatkar
+
+    </p>
+
+
+    <p>
+
+        Fablab Engineering Learning Journey
+
+    </p>
+
+
+</footer>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+    /* =========================
+       OPEN / CLOSE DAY
+    ========================= */
+
+    function toggleDay(header) {
+
+        const card =
+            header.parentElement;
+
+        card.classList.toggle("active");
+
+    }
+
+
+
+    /* =========================
+       IMAGE LIGHTBOX
+    ========================= */
+
+    function openImage(imageSource) {
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        const image =
+            document.getElementById("lightboxImage");
+
+        image.src = imageSource;
+
+        lightbox.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+
+    function closeImage() {
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        lightbox.classList.remove("active");
+
+        document.body.style.overflow = "auto";
+
+    }
+
+
+
+    /* =========================
+       ESC KEY CLOSE
+    ========================= */
+
+    document.addEventListener(
+
+        "keydown",
+
+        function(event) {
+
+            if (event.key === "Escape") {
+
+                closeImage();
+
+            }
+
+        }
+
+    );
+
+</script>
+
+
+</body>
+
+</html>

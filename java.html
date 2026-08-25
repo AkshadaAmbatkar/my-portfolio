@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Akshada's Java Programming Fablab Learning Journey">
+
+    <title>Java Programming | Akshada Fablab Journey</title>
+
+
+    <style>
+
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(23, 32, 51, 0.96);
+            backdrop-filter: blur(10px);
+
+            color: white;
+            padding: 18px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 20px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+
+            min-height: 650px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 70px 8%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(15, 23, 42, 0.94),
+                    rgba(37, 99, 235, 0.85)
+                ),
+                url("../assets/java-main.png");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .tag {
+            display: inline-block;
+
+            padding: 8px 16px;
+
+            border: 1px solid rgba(255,255,255,0.4);
+
+            border-radius: 50px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+
+            font-size: clamp(45px, 7vw, 85px);
+
+            line-height: 1.05;
+
+            margin: 25px 0;
+
+            letter-spacing: -3px;
+        }
+
+        .hero p {
+
+            max-width: 750px;
+
+            font-size: 20px;
+
+            color: #dbeafe;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .button {
+
+            display: inline-block;
+
+            padding: 14px 25px;
+
+            background: #ffffff;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            margin-right: 10px;
+        }
+
+        .button:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .button.blue {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        /* =========================
+           HERO INFO
+        ========================= */
+
+        .hero-info {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-top: 40px;
+        }
+
+        .info-box {
+
+            background: rgba(255,255,255,0.12);
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            backdrop-filter: blur(10px);
+
+            padding: 18px 25px;
+
+            border-radius: 12px;
+        }
+
+        .info-box strong {
+
+            display: block;
+
+            font-size: 12px;
+
+            color: #bfdbfe;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+
+            padding: 90px 8%;
+
+            max-width: 1400px;
+
+            margin: auto;
+        }
+
+        .section-title {
+
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+
+            color: #2563eb;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+
+            font-size: 42px;
+
+            margin-top: 8px;
+        }
+
+        .section-title p {
+
+            max-width: 700px;
+
+            color: #647084;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================
+           OVERVIEW
+        ========================= */
+
+        .overview {
+
+            display: grid;
+
+            grid-template-columns: 1.3fr 0.7fr;
+
+            gap: 30px;
+        }
+
+        .overview-card {
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 40px rgba(0,0,0,0.07);
+
+            border: 1px solid #e5e7eb;
+        }
+
+        .overview-card h3 {
+
+            margin-bottom: 15px;
+
+            font-size: 23px;
+        }
+
+        .overview-card p {
+
+            color: #647084;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           SKILL TAGS
+        ========================= */
+
+        .skills {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+        .skills span {
+
+            padding: 8px 14px;
+
+            background: #eef4ff;
+
+            color: #2563eb;
+
+            border-radius: 50px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           7 DAY TIMELINE
+        ========================= */
+
+        .timeline {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(7, 1fr);
+
+            gap: 8px;
+
+            margin: 40px 0;
+        }
+
+        .timeline a {
+
+            text-decoration: none;
+
+            text-align: center;
+
+            padding: 15px 5px;
+
+            background: white;
+
+            color: #172033;
+
+            border-radius: 10px;
+
+            border: 1px solid #e5e7eb;
+
+            transition: 0.3s;
+        }
+
+        .timeline a:hover {
+
+            background: #2563eb;
+
+            color: white;
+
+            transform: translateY(-5px);
+        }
+
+        .timeline strong {
+
+            display: block;
+
+            font-size: 20px;
+        }
+
+        .timeline small {
+
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           DAY CARD
+        ========================= */
+
+        .day-card {
+
+            background: white;
+
+            margin-bottom: 30px;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            border: 1px solid #e5e7eb;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.06);
+
+            transition: 0.3s;
+        }
+
+        .day-card:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.1);
+        }
+
+
+        /* =========================
+           DAY HEADER
+        ========================= */
+
+        .day-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            padding: 30px;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172033,
+                    #263b63
+                );
+
+            color: white;
+        }
+
+        .day-number {
+
+            min-width: 80px;
+
+            height: 80px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            background: #2563eb;
+
+            font-weight: bold;
+        }
+
+        .day-number small {
+
+            font-size: 10px;
+        }
+
+        .day-number strong {
+
+            font-size: 28px;
+
+            line-height: 1;
+        }
+
+        .day-title {
+
+            flex: 1;
+        }
+
+        .day-title h3 {
+
+            font-size: 25px;
+
+            margin-bottom: 5px;
+        }
+
+        .day-title p {
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+        }
+
+        .arrow {
+
+            font-size: 25px;
+
+            transition: 0.3s;
+        }
+
+        .day-card.active .arrow {
+
+            transform: rotate(180deg);
+        }
+
+
+        /* =========================
+           DAY CONTENT
+        ========================= */
+
+        .day-content {
+
+            display: none;
+
+            padding: 35px;
+        }
+
+        .day-card.active .day-content {
+
+            display: block;
+
+            animation: showContent 0.4s ease;
+        }
+
+        @keyframes showContent {
+
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =========================
+           DAY GRID
+        ========================= */
+
+        .day-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 35px;
+        }
+
+        .learning-box {
+
+            padding: 22px;
+
+            background: #f7f9fc;
+
+            border-radius: 15px;
+
+            border-left: 4px solid #2563eb;
+        }
+
+        .learning-box h4 {
+
+            color: #2563eb;
+
+            margin-bottom: 8px;
+        }
+
+        .learning-box p {
+
+            color: #647084;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           GALLERY
+        ========================= */
+
+        .gallery-title {
+
+            margin-bottom: 15px;
+
+            font-size: 18px;
+        }
+
+        .gallery {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+        }
+
+        .gallery img {
+
+            width: 100%;
+
+            height: 220px;
+
+            object-fit: cover;
+
+            border-radius: 14px;
+
+            cursor: pointer;
+
+            transition: 0.4s;
+        }
+
+        .gallery img:hover {
+
+            transform: scale(1.03);
+
+            filter: brightness(0.85);
+        }
+
+
+        /* =========================
+           LEARNING OUTCOME
+        ========================= */
+
+        .outcome {
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            background: #eef4ff;
+
+            border-radius: 15px;
+        }
+
+        .outcome h4 {
+
+            color: #2563eb;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           PROJECT
+        ========================= */
+
+        .project {
+
+            display: flex;
+
+            width: 100%;
+
+            min-height: 490px;
+
+            background: white;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 50px rgba(20, 30, 50, 0.10);
+        }
+
+        .project-image {
+
+            width: 50%;
+
+            min-height: 490px;
+
+            overflow: hidden;
+
+            border-radius: 24px 0 0 24px;
+
+            display: flex;
+
+            align-items: stretch;
+
+            justify-content: stretch;
+        }
+
+        .project-image .gallery {
+
+            width: 100%;
+
+            height: 100%;
+
+            display: block;
+        }
+
+        .project-image .gallery img {
+
+            width: 100%;
+
+            height: 100%;
+
+            min-height: 490px;
+
+            display: block;
+
+            object-fit: contain;
+
+            object-position: center;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.4s ease;
+        }
+
+        .project-image .gallery img:hover {
+
+            transform: scale(1.03);
+        }
+
+        .project-content {
+
+            width: 50%;
+
+            padding: 70px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+        .project-content h3 {
+
+            font-size: 30px;
+
+            margin: 15px 0;
+        }
+
+        .project-content p {
+
+            color: #647084;
+        }
+
+
+        /* =========================
+           REFLECTION
+        ========================= */
+
+        .reflection {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172033,
+                    #263b63
+                );
+
+            color: white;
+
+            padding: 50px;
+
+            border-radius: 25px;
+        }
+
+        .reflection h2 {
+
+            font-size: 35px;
+
+            margin: 15px 0;
+        }
+
+        .reflection p {
+
+            color: #cbd5e1;
+
+            max-width: 900px;
+        }
+
+
+        /* =========================
+           LIGHTBOX
+        ========================= */
+
+        .lightbox {
+
+            display: none;
+
+            position: fixed;
+
+            z-index: 5000;
+
+            inset: 0;
+
+            background: rgba(0,0,0,0.9);
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px;
+        }
+
+        .lightbox.active {
+
+            display: flex;
+        }
+
+        .lightbox img {
+
+            max-width: 90%;
+
+            max-height: 85vh;
+
+            border-radius: 10px;
+        }
+
+        .close {
+
+            position: absolute;
+
+            top: 20px;
+
+            right: 30px;
+
+            color: white;
+
+            font-size: 45px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            padding: 40px;
+
+            background: #111827;
+
+            color: #9ca3af;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 900px) {
+
+            nav {
+                display: none;
+            }
+
+            .overview {
+                grid-template-columns: 1fr;
+            }
+
+            .project {
+                flex-direction: column;
+            }
+
+            .project-image,
+            .project-content {
+                width: 100%;
+            }
+
+            .timeline {
+
+                grid-template-columns:
+                    repeat(4, 1fr);
+            }
+
+            .gallery {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .hero {
+
+                padding: 60px 6%;
+            }
+
+            .section {
+
+                padding: 60px 6%;
+            }
+
+            .hero h1 {
+
+                font-size: 45px;
+            }
+
+            .day-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .day-header {
+
+                padding: 20px;
+            }
+
+            .day-number {
+
+                min-width: 60px;
+
+                height: 60px;
+            }
+
+            .day-title h3 {
+
+                font-size: 19px;
+            }
+
+            .project-content {
+
+                padding: 35px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+    <h2>Akshada | Fablab</h2>
+
+    <nav>
+
+        <a href="#overview">Overview</a>
+
+        <a href="#journey">Journey</a>
+
+        <a href="#project">Project</a>
+
+        <a href="#reflection">Reflection</a>
+
+        <a href="index.html">Portfolio</a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">
+            FABLAB MODULE — JAVA PROGRAMMING
+        </span>
+
+        <h1>
+            Java Programming
+        </h1>
+
+        <p>
+            A complete documentation of my 7-day journey
+            into Java programming — from programming fundamentals
+            and syntax to object-oriented programming and practical
+            problem solving.
+        </p>
+
+        <a href="#journey" class="button">
+            Explore My Journey ↓
+        </a>
+
+        <a href="index.html" class="button blue">
+            ← Back to Portfolio
+        </a>
+
+
+        <div class="hero-info">
+
+            <div class="info-box">
+
+                <strong>Duration</strong>
+
+                7 Days
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Technology</strong>
+
+                Java
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Focus</strong>
+
+                Programming & Logic
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= OVERVIEW ================= -->
+
+<section class="section" id="overview">
+
+    <div class="section-title">
+
+        <span>01 — MODULE OVERVIEW</span>
+
+        <h2>
+            My Java Programming Journey
+        </h2>
+
+        <p>
+            This module introduced me to Java programming and
+            helped me understand programming logic, syntax,
+            control structures, arrays, methods and
+            object-oriented programming concepts.
+        </p>
+
+    </div>
+
+
+    <div class="overview">
+
+        <div class="overview-card">
+
+            <h3>
+                What I Explored
+            </h3>
+
+            <p>
+                I started by understanding the fundamentals of
+                Java programming and the structure of a Java program.
+            </p>
+
+            <p>
+                I learned variables, data types, operators,
+                conditional statements, loops and arrays.
+            </p>
+
+            <p>
+                I then explored methods and object-oriented
+                programming concepts and applied my knowledge
+                through practical programs.
+            </p>
+
+            <div class="skills">
+
+                <span>Java</span>
+
+                <span>Variables</span>
+
+                <span>Data Types</span>
+
+                <span>Loops</span>
+
+                <span>Arrays</span>
+
+                <span>Methods</span>
+
+                <span>OOP</span>
+
+                <span>VS Code</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Module Goals
+            </h3>
+
+            <p>
+                ✓ Understand Java syntax
+            </p>
+
+            <p>
+                ✓ Develop programming logic
+            </p>
+
+            <p>
+                ✓ Learn control statements
+            </p>
+
+            <p>
+                ✓ Work with arrays and methods
+            </p>
+
+            <p>
+                ✓ Understand OOP concepts
+            </p>
+
+            <p>
+                ✓ Develop practical Java programs
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= TIMELINE ================= -->
+
+<section class="section" id="journey">
+
+    <div class="section-title">
+
+        <span>02 — LEARNING TIMELINE</span>
+
+        <h2>
+            My 7-Day Progress
+        </h2>
+
+        <p>
+            Click on a day to jump directly to its
+            detailed learning record.
+        </p>
+
+    </div>
+
+
+    <div class="timeline">
+
+        <a href="#day1">
+            <strong>01</strong>
+            <small>Basics</small>
+        </a>
+
+        <a href="#day2">
+            <strong>02</strong>
+            <small>Variables</small>
+        </a>
+
+        <a href="#day3">
+            <strong>03</strong>
+            <small>Conditions</small>
+        </a>
+
+        <a href="#day4">
+            <strong>04</strong>
+            <small>Loops</small>
+        </a>
+
+        <a href="#day5">
+            <strong>05</strong>
+            <small>Arrays</small>
+        </a>
+
+        <a href="#day6">
+            <strong>06</strong>
+            <small>Methods</small>
+        </a>
+
+        <a href="#day7">
+            <strong>07</strong>
+            <small>OOP</small>
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= DAY 1 ================= -->
+
+    <article class="day-card active" id="day1">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>01</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Introduction to Java Programming
+                </h3>
+
+                <p>
+                    Understanding Java, its features and basic program structure
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned what Java programming is,
+                        its features and how a basic Java program
+                        is structured.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        Installed and explored the Java development
+                        environment and created my first Java program.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        Java JDK, VS Code and Command Prompt.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Created a basic Java program and learned
+                        the main method, class structure and
+                        console output also printing statements.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 01 — Learning Images
+            </h3>
+
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/java1.png"
+                    alt="Day 1 Java programming learning"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I understood the basic structure of a Java
+                    program and learned how to execute a simple
+                    Java program.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 2 ================= -->
+
+    <article class="day-card" id="day2">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>02</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Variables, Data Types and user input programms
+                </h3>
+
+                <p>
+                    Working with data and performing operations
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned about variables, constants,
+                        different data types and how data is
+                        stored in Java programs.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                       perform programms on variable and input programs.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        Java, VS Code and Command Prompt.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Created programs using different data
+                        types and performed mathematical and
+                        logical operations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 02 — Learning Images
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/java2.png"
+                    alt="Day 2 Java variables and operators"
+                    onclick="openImage(this.src)"
+                >
+               
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I learned how Java stores and processes
+                    different types of data and how operators
+                    can be used to perform operations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 3 ================= -->
+
+    <article class="day-card" id="day3">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>03</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Operators
+                </h3>
+
+                <p>
+                    Understand the various operators in java.
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned how operators
+                        allow a program to perform various operation on varibles.
+                       
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        Practiced the programs on various operators.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        Java, VS Code and Command Prompt.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Developed small programs on operators.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 03 — Learning Images
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/java3.png"
+                    alt="Day 3 Java conditional statements"
+                    onclick="openImage(this.src)"
+                >
+                
+                <img
+                    src="../assets/java3-5.jpeg"
+                    alt="Day 3 Java conditional statements"
+                    onclick="openImage(this.src)"
+                >
+                  <img
+                    src="../assets/java3-1.png"
+                    alt="Day 3 Java conditional statements"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/java3-2.png"
+                    alt="Day 3 Java conditional statements"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/java3-3.png"
+                    alt="Day 3 Java conditional statements"
+                    onclick="openImage(this.src)"
+                >
+                  <img
+                    src="../assets/java3-4.png"
+                    alt="Day 3 Java conditional statements"
+                    onclick="openImage(this.src)"
+                >
+
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I understood how decision-making statements
+                    work and how they can control the flow of
+                    a Java program.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 4 ================= -->
+
+    <article class="day-card" id="day4">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>04</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Conditional Statement and loops
+                </h3>
+
+                <p>
+                    A statements let a program choose which block of code to run by testing whether a condition 
+                    is true or false. 
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned how conditional statement and loops  are used check the condition and perform repetitive work.
+                        the loop statement reduce the flow of code and by making it repetative.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        practiced for if, if-else, if-else-if ladder, nested if. Also looping statement like
+                        while, do-while, for and etc
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        Java, VS Code and Command Prompt.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Created programs for grade, leap year and looping programms.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 04 — Learning Images
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/java4.png"
+                    alt="Day 4 Java loops"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/java4-1.png"
+                    alt="Day 4 Java loops"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/java4-2.png"
+                    alt="Day 4 Java loops"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/java4-4.png"
+                    alt="Day 4 Java loops"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/java4-5.png"
+                    alt="Day 4 Java loops"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/java4-6.png"
+                    alt="Day 4 Java loops"
+                    onclick="openImage(this.src)"
+                >
+
+
+
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I learned how use conditional statement and how it works in solving daily life problem.Also the use of loops.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 5 ================= -->
+
+    <article class="day-card" id="day5">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>05</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Arrays and Data Handling
+                </h3>
+
+                <p>
+                    Storing and processing multiple values
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned how arrays store multiple values
+                        of the same data type in a single structure.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        Created arrays and accessed their elements
+                        using indexes.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        Java, VS Code and Command Prompt.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Developed programs to find sums, averages,
+                        maximum and minimum values using arrays.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 05 — Learning Images
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/java5.png"
+                    alt="Day 5 Java arrays"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/java5-1.png"
+                    alt="Day 5 Java arrays"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/java5-2.png"
+                    alt="Day 5 Java arrays"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/java5-4.png"
+                    alt="Day 5 Java arrays"
+                    onclick="openImage(this.src)"
+                >
+                
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I understood how arrays help organize and
+                    process multiple values efficiently.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 6 ================= -->
+
+    <article class="day-card" id="day6">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>06</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Methods and Modular Programming
+                </h3>
+
+                <p>
+                    Creating reusable blocks of Java code
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned how methods divide a program
+                        into smaller and reusable blocks.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        Created methods with parameters and
+                        return values and called them from
+                        the main program.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        Java, VS Code and Command Prompt.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Developed programs using multiple
+                        methods for performing different operations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 06 — Learning Images
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/java6.png"
+                    alt="Day 6 Java methods"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/java6-1.png"
+                    alt="Day 6 Java methods"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I learned how methods improve code organization,
+                    readability and reusability.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 7 ================= -->
+
+    <article class="day-card" id="day7">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>07</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Object-Oriented Programming and Final Project
+                </h3>
+
+                <p>
+                    Applying Java concepts in a practical project
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I was introduced to object-oriented
+                        programming concepts such as classes,
+                        objects and encapsulation.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        Created classes and objects and applied
+                        different Java programming concepts
+                        in practical programs.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        Java, VS Code and Command Prompt.
+                    </p>
+
+                </div>
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Combined the concepts learned throughout
+                        the module to develop a small Java-based
+                        practical project.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 07 — Learning Images
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/java7-1.png"
+                    alt="Day 7 Java project"
+                    onclick="openImage(this.src)"
+                >
+                                <img
+                    src="../assets/java7-1.png"
+                    alt="Day 7 Java project"
+                    onclick="openImage(this.src)"
+                >
+                                <img
+                    src="../assets/java7-2.png"
+                    alt="Day 7 Java project"
+                    onclick="openImage(this.src)"
+                >
+                                <img
+                    src="../assets/java7-3.png"
+                    alt="Day 7 Java project"
+                    onclick="openImage(this.src)"
+                >
+                                <img
+                    src="../assets/java7-4.png"
+                    alt="Day 7 Java project"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/java7-5.png"
+                    alt="Day 7 Java project"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I completed the Java Programming module with
+                    a better understanding of programming logic,
+                    Java syntax, problem solving and object-oriented
+                    programming.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+
+<!-- ================= PROJECT ================= -->
+
+<section class="section" id="project">
+
+    <div class="section-title">
+
+        <span>03 — PROJECT</span>
+
+        <h2>
+            My Java Programming Project
+        </h2>
+
+    </div>
+
+
+    <div class="project">
+
+        <div class="project-image">
+
+            <span class="gallery">
+
+                <img
+                    src="../assets/project4.png"
+                    alt="Java programming project"
+                    onclick="openImage(this.src)"
+                >
+
+            </span>
+
+        </div>
+
+
+        <div class="project-content">
+
+            <h3>
+                My Java Programming Project<p>
+                    personal expenses traker
+                </p>
+
+            </h3>
+
+            <p>
+                This project demonstrates the concepts I learned
+                throughout my Java Programming module. It combines
+                programming logic, conditions, loops, arrays,
+                methods and object-oriented concepts.
+            </p>
+
+            <div class="skills">
+
+                <span>Java</span>
+
+                <span>Programming Logic</span>
+
+                <span>Arrays</span>
+
+                <span>Methods</span>
+
+                <span>OOP</span>
+
+            </div>
+
+            <br>
+
+            <p>
+
+                <strong>My Contribution:</strong>
+
+                Designed the program logic, wrote the Java code,
+                tested the program and debugged errors during
+                development.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LEARNING OUTCOMES ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <span>04 — FINAL OUTCOMES</span>
+
+        <h2>
+            What I Gained
+        </h2>
+
+    </div>
+
+
+    <div class="overview">
+
+        <div class="overview-card">
+
+            <h3>
+                Programming Skills
+            </h3>
+
+            <p>
+                Developed a basic understanding of Java syntax,
+                variables, operators, conditions, loops and arrays.
+            </p>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Problem Solving
+            </h3>
+
+            <p>
+                Improved my ability to break problems into
+                smaller logical steps and develop programming solutions.
+            </p>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Practical Knowledge
+            </h3>
+
+            <p>
+                Gained practical experience by writing,
+                executing, testing and debugging Java programs.
+            </p>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Object-Oriented Concepts
+            </h3>
+
+            <p>
+                Developed an introductory understanding of
+                classes, objects and object-oriented programming.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= REFLECTION ================= -->
+
+<section class="section" id="reflection">
+
+    <div class="reflection">
+
+        <span class="tag">
+            MY REFLECTION
+        </span>
+
+        <h2>
+            My Java Programming Experience
+        </h2>
+
+        <p>
+            The Java Programming module was an important part
+            of my Fablab learning journey. It helped me understand
+            how programming languages are used to solve problems
+            through logical thinking and structured code.
+        </p>
+
+        <br>
+
+        <p>
+            Starting with Java fundamentals helped me understand
+            variables, data types and operators. Learning
+            conditional statements and loops improved my
+            programming logic.
+        </p>
+
+        <br>
+
+        <p>
+            Working with arrays and methods helped me organize
+            programs into manageable sections, while object-oriented
+            programming introduced me to a more structured approach
+            to software development.
+        </p>
+
+        <br>
+
+        <p>
+            The practical exercises improved my confidence in
+            writing code, identifying errors, debugging programs
+            and developing logical solutions.
+        </p>
+
+        <br>
+
+        <p>
+            <strong>
+                ✦ Add your own personal reflection here...
+            </strong>
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LIGHTBOX ================= -->
+
+<div class="lightbox"
+     id="lightbox"
+     onclick="closeImage()">
+
+    <span class="close">
+        ×
+    </span>
+
+    <img
+        id="lightboxImage"
+        src=""
+        alt="Enlarged Java learning image"
+    >
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 Akshada Santosh Ambatkar
+    </p>
+
+    <p>
+        Fablab Engineering Learning Journey
+    </p>
+
+</footer>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+    /* =========================
+       OPEN / CLOSE DAY
+    ========================= */
+
+    function toggleDay(header) {
+
+        const card = header.parentElement;
+
+        card.classList.toggle("active");
+
+    }
+
+
+
+    /* =========================
+       IMAGE LIGHTBOX
+    ========================= */
+
+    function openImage(imageSource) {
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        const image =
+            document.getElementById("lightboxImage");
+
+        image.src = imageSource;
+
+        lightbox.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+
+    function closeImage() {
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        lightbox.classList.remove("active");
+
+        document.body.style.overflow = "auto";
+
+    }
+
+
+
+    /* =========================
+       ESC KEY CLOSE
+    ========================= */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Escape") {
+
+                closeImage();
+
+            }
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

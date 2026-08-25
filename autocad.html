@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Akshada's AutoCAD Fablab Learning Journey">
+
+    <title>AutoCAD | Akshada Fablab Journey</title>
+
+
+    <style>
+
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        header {
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(23, 32, 51, 0.96);
+            backdrop-filter: blur(10px);
+
+            color: white;
+
+            padding: 18px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 20px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+
+            min-height: 650px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 70px 8%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(15, 23, 42, 0.94),
+                    rgba(37, 99, 235, 0.86)
+                ),
+                url("../assets/autocad-main.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .tag {
+
+            display: inline-block;
+
+            padding: 8px 16px;
+
+            border: 1px solid rgba(255,255,255,0.4);
+
+            border-radius: 50px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+
+            font-size: clamp(45px, 7vw, 85px);
+
+            line-height: 1.05;
+
+            margin: 25px 0;
+
+            letter-spacing: -3px;
+        }
+
+        .hero p {
+
+            max-width: 750px;
+
+            font-size: 20px;
+
+            color: #dbeafe;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .button {
+
+            display: inline-block;
+
+            padding: 14px 25px;
+
+            background: #ffffff;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            margin-right: 10px;
+        }
+
+        .button:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .button.blue {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        /* =========================
+           HERO INFO
+        ========================= */
+
+        .hero-info {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-top: 40px;
+        }
+
+        .info-box {
+
+            background: rgba(255,255,255,0.12);
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            backdrop-filter: blur(10px);
+
+            padding: 18px 25px;
+
+            border-radius: 12px;
+        }
+
+        .info-box strong {
+
+            display: block;
+
+            font-size: 12px;
+
+            color: #bfdbfe;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+
+            padding: 90px 8%;
+
+            max-width: 1400px;
+
+            margin: auto;
+        }
+
+        .section-title {
+
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+
+            color: #2563eb;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+
+            font-size: 42px;
+
+            margin-top: 8px;
+        }
+
+        .section-title p {
+
+            max-width: 700px;
+
+            color: #647084;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================
+           OVERVIEW
+        ========================= */
+
+        .overview {
+
+            display: grid;
+
+            grid-template-columns: 1.3fr 0.7fr;
+
+            gap: 30px;
+        }
+
+        .overview-card {
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 40px rgba(0,0,0,0.07);
+
+            border: 1px solid #e5e7eb;
+        }
+
+        .overview-card h3 {
+
+            margin-bottom: 15px;
+
+            font-size: 23px;
+        }
+
+        .overview-card p {
+
+            color: #647084;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           SKILL TAGS
+        ========================= */
+
+        .skills {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+        .skills span {
+
+            padding: 8px 14px;
+
+            background: #eef4ff;
+
+            color: #2563eb;
+
+            border-radius: 50px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           7 DAY TIMELINE
+        ========================= */
+
+        .timeline {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(7, 1fr);
+
+            gap: 8px;
+
+            margin: 40px 0;
+        }
+
+        .timeline a {
+
+            text-decoration: none;
+
+            text-align: center;
+
+            padding: 15px 5px;
+
+            background: white;
+
+            color: #172033;
+
+            border-radius: 10px;
+
+            border: 1px solid #e5e7eb;
+
+            transition: 0.3s;
+        }
+
+        .timeline a:hover {
+
+            background: #2563eb;
+
+            color: white;
+
+            transform: translateY(-5px);
+        }
+
+        .timeline strong {
+
+            display: block;
+
+            font-size: 20px;
+        }
+
+        .timeline small {
+
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           DAY CARD
+        ========================= */
+
+        .day-card {
+
+            background: white;
+
+            margin-bottom: 30px;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            border: 1px solid #e5e7eb;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.06);
+
+            transition: 0.3s;
+        }
+
+        .day-card:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.1);
+        }
+
+
+        /* =========================
+           DAY HEADER
+        ========================= */
+
+        .day-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            padding: 30px;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172033,
+                    #263b63
+                );
+
+            color: white;
+        }
+
+        .day-number {
+
+            min-width: 80px;
+
+            height: 80px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            background: #2563eb;
+
+            font-weight: bold;
+        }
+
+        .day-number small {
+
+            font-size: 10px;
+        }
+
+        .day-number strong {
+
+            font-size: 28px;
+
+            line-height: 1;
+        }
+
+        .day-title {
+
+            flex: 1;
+        }
+
+        .day-title h3 {
+
+            font-size: 25px;
+
+            margin-bottom: 5px;
+        }
+
+        .day-title p {
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+        }
+
+        .arrow {
+
+            font-size: 25px;
+
+            transition: 0.3s;
+        }
+
+        .day-card.active .arrow {
+
+            transform: rotate(180deg);
+        }
+
+
+        /* =========================
+           DAY CONTENT
+        ========================= */
+
+        .day-content {
+
+            display: none;
+
+            padding: 35px;
+        }
+
+        .day-card.active .day-content {
+
+            display: block;
+
+            animation: showContent 0.4s ease;
+        }
+
+        @keyframes showContent {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(-10px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================
+           DAY GRID
+        ========================= */
+
+        .day-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 35px;
+        }
+
+        .learning-box {
+
+            padding: 22px;
+
+            background: #f7f9fc;
+
+            border-radius: 15px;
+
+            border-left: 4px solid #2563eb;
+        }
+
+        .learning-box h4 {
+
+            color: #2563eb;
+
+            margin-bottom: 8px;
+        }
+
+        .learning-box p {
+
+            color: #647084;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           IMAGE GALLERY
+        ========================= */
+         /* =========================
+   IMAGE GALLERY
+========================= */
+
+.gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.gallery img {
+    width: calc(50% - 7.5px);
+    height: 300px;
+    object-fit: contain;
+    background: #eef4ff;
+    border-radius: 14px;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+    filter: brightness(0.9);
+}
+        .gallery-title {
+
+            margin-bottom: 15px;
+
+            font-size: 18px;
+        }
+
+
+
+        /* =========================
+           LEARNING OUTCOME
+        ========================= */
+
+        .outcome {
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            background: #eef4ff;
+
+            border-radius: 15px;
+        }
+
+        .outcome h4 {
+
+            color: #2563eb;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           PROJECT
+        ========================= */
+
+        .project {
+
+            display: flex;
+
+            width: 100%;
+
+            min-height: 490px;
+
+            background: white;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 50px rgba(20, 30, 50, 0.10);
+        }
+
+        .project-image {
+
+            width: 50%;
+
+            min-height: 490px;
+
+            overflow: hidden;
+
+            background: #eef4ff;
+
+            display: flex;
+
+            align-items: stretch;
+
+            justify-content: stretch;
+        }
+
+        .project-image .gallery {
+
+            width: 100%;
+
+            height: 100%;
+        }
+
+        .project-image .gallery img {
+
+            width: 100%;
+
+            height: 100%;
+
+            min-height: 490px;
+
+            display: block;
+
+            object-fit: contain;
+
+            object-position: center;
+
+            background: #eef4ff;
+
+            cursor: pointer;
+
+            transition: transform 0.4s ease;
+        }
+
+        .project-image .gallery img:hover {
+
+            transform: scale(1.03);
+        }
+
+        .project-content {
+
+            width: 50%;
+
+            padding: 70px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+        .project-content h3 {
+
+            font-size: 30px;
+
+            margin: 15px 0;
+        }
+
+        .project-content p {
+
+            color: #647084;
+        }
+
+
+        /* =========================
+           REFLECTION
+        ========================= */
+
+        .reflection {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172033,
+                    #263b63
+                );
+
+            color: white;
+
+            padding: 50px;
+
+            border-radius: 25px;
+        }
+
+        .reflection h2 {
+
+            font-size: 35px;
+
+            margin: 15px 0;
+        }
+
+        .reflection p {
+
+            color: #cbd5e1;
+
+            max-width: 900px;
+        }
+
+
+        /* =========================
+           LIGHTBOX
+        ========================= */
+
+        .lightbox {
+
+            display: none;
+
+            position: fixed;
+
+            z-index: 5000;
+
+            inset: 0;
+
+            background: rgba(0,0,0,0.9);
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px;
+        }
+
+        .lightbox.active {
+
+            display: flex;
+        }
+
+        .lightbox img {
+
+            max-width: 90%;
+
+            max-height: 85vh;
+
+            border-radius: 10px;
+        }
+
+        .close {
+
+            position: absolute;
+
+            top: 20px;
+
+            right: 30px;
+
+            color: white;
+
+            font-size: 45px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            padding: 40px;
+
+            background: #111827;
+
+            color: #9ca3af;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 900px) {
+
+            nav {
+                display: none;
+            }
+
+            .overview {
+                grid-template-columns: 1fr;
+            }
+
+            .project {
+                flex-direction: column;
+            }
+
+            .project-image,
+            .project-content {
+                width: 100%;
+            }
+
+            .timeline {
+
+                grid-template-columns:
+                    repeat(4, 1fr);
+            }
+
+            .project-image {
+
+                min-height: 350px;
+            }
+
+            .project-image .gallery img {
+
+                min-height: 350px;
+            }
+        }
+
+
+        @media(max-width: 600px) {
+
+            .hero {
+
+                padding: 60px 6%;
+            }
+
+            .section {
+
+                padding: 60px 6%;
+            }
+
+            .hero h1 {
+
+                font-size: 45px;
+            }
+
+            .day-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .day-header {
+
+                padding: 20px;
+            }
+
+            .day-number {
+
+                min-width: 60px;
+
+                height: 60px;
+            }
+
+            .day-title h3 {
+
+                font-size: 19px;
+            }
+
+            .project-content {
+
+                padding: 40px 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+    <h2>Akshada | Fablab</h2>
+
+    <nav>
+
+        <a href="#overview">Overview</a>
+
+        <a href="#journey">Journey</a>
+
+        <a href="#project">Project</a>
+
+        <a href="#reflection">Reflection</a>
+
+        <a href="index.html">Portfolio</a>
+
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">
+            FABLAB MODULE 02
+        </span>
+
+        <h1>
+            AutoCAD
+        </h1>
+
+        <p>
+            A complete documentation of my 7-day journey
+            into AutoCAD — from understanding the interface
+            and basic drawing tools to creating precise
+            technical drawings and a final design.
+        </p>
+
+        <a href="#journey" class="button">
+            Explore My Journey ↓
+        </a>
+
+        <a href="index.html" class="button blue">
+            ← Back to Portfolio
+        </a>
+
+
+        <div class="hero-info">
+
+            <div class="info-box">
+
+                <strong>Duration</strong>
+
+                7 Days
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Software</strong>
+
+                AutoCAD
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Focus</strong>
+
+                2D CAD & Technical Drawing
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= OVERVIEW ================= -->
+
+<section class="section" id="overview">
+
+    <div class="section-title">
+
+        <span>01 — MODULE OVERVIEW</span>
+
+        <h2>
+            My AutoCAD Learning Journey
+        </h2>
+
+        <p>
+            This module introduced me to computer-aided design
+            and helped me understand how technical drawings can
+            be created accurately using digital design tools.
+        </p>
+
+    </div>
+
+
+    <div class="overview">
+
+        <div class="overview-card">
+
+            <h3>
+                What I Explored
+            </h3>
+
+            <p>
+                I started by understanding the AutoCAD interface,
+                workspace and basic drawing commands.
+            </p>
+
+            <p>
+                I then explored geometric construction,
+                modification commands, dimensions, layers
+                and accurate technical drawing.
+            </p>
+
+            <p>
+                By the end of the module, I applied the concepts
+                to create organized and precise CAD drawings.
+            </p>
+
+            <div class="skills">
+
+                <span>AutoCAD</span>
+
+                <span>2D Drawing</span>
+
+                <span>Line & Circle</span>
+
+                <span>Modify Commands</span>
+
+                <span>Layers</span>
+
+                <span>Dimensions</span>
+
+                <span>Technical Drawing</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Module Goals
+            </h3>
+
+            <p>
+                ✓ Understand AutoCAD interface
+            </p>
+
+            <p>
+                ✓ Learn basic drawing commands
+            </p>
+
+            <p>
+                ✓ Create accurate geometric shapes
+            </p>
+
+            <p>
+                ✓ Learn modification commands
+            </p>
+
+            <p>
+                ✓ Use layers and dimensions
+            </p>
+
+            <p>
+                ✓ Create a final technical drawing
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TIMELINE ================= -->
+
+<section class="section" id="journey">
+
+    <div class="section-title">
+
+        <span>02 — LEARNING TIMELINE</span>
+
+        <h2>
+            My 7-Day Progress
+        </h2>
+
+        <p>
+            Click on a day to jump directly to its
+            detailed learning record.
+        </p>
+
+    </div>
+
+
+    <div class="timeline">
+
+        <a href="#day1">
+            <strong>01</strong>
+            <small>Interface</small>
+        </a>
+
+        <a href="#day2">
+            <strong>02</strong>
+            <small>Drawing</small>
+        </a>
+
+        <a href="#day3">
+            <strong>03</strong>
+            <small>Modify</small>
+        </a>
+
+        <a href="#day4">
+            <strong>04</strong>
+            <small>Precision</small>
+        </a>
+
+        <a href="#day5">
+            <strong>05</strong>
+            <small>Layers</small>
+        </a>
+
+        <a href="#day6">
+            <strong>06</strong>
+            <small>Dimensions</small>
+        </a>
+
+        <a href="#day7">
+            <strong>07</strong>
+            <small>Project</small>
+        </a>
+
+    </div>
+
+
+    <!-- ================= DAY 1 ================= -->
+
+    <article class="day-card active" id="day1">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>01</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Introduction to AutoCAD
+                </h3>
+
+                <p>
+                   understand the installation process of fusion360 software the interface, workspace and basic CAD concepts
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned what AutoCAD is and how
+                        computer-aided design is used to create
+                        accurate technical drawings.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        Explored the AutoCAD workspace, command
+                        line, ribbon, drawing area and different
+                        interface tools.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        AutoCAD, drawing workspace and
+                        command line.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Created a basic drawing and practiced
+                        navigating through the AutoCAD interface
+                        and workspace.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 01 — Learning Image
+            </h3>
+
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/fusion1.png"
+                    alt="Day 1 AutoCAD learning activity"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/fusion1-1.jpeg"
+                    alt="Day 1 AutoCAD learning activity"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I became familiar with the AutoCAD interface
+                    and understood the basic workflow of creating
+                    a CAD drawing.Also umderstand the tools in the fusion360
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- ================= DAY 2 ================= -->
+
+    <article class="day-card" id="day2">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>02</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Work with basic Drawing Commands
+                </h3>
+
+                <p>
+                    Creating lines, circles, rectangles and basic geometric shapes.
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned basic drawing commands used
+                        to create different geometric objects
+                        in AutoCAD.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        Practiced Line, Circle, Rectangle,
+                        Polygon and other basic drawing commands.
+                         Practiced Move, Copy, Rotate, Mirror,
+                        Trim, Extend and Offset commands.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        AutoCAD drawing commands and
+                        command line.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Created different geometric figures
+                        using basic AutoCAD drawing commands.
+                        also drawn some engineering graphics drawing.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 02 — Learning Image
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/fusion2-1.jpeg"
+                    alt="Day 2 AutoCAD drawing activity"
+                    onclick="openImage(this.src)"
+                >
+
+                  <img
+                    src="../assets/fusion2.jpeg"
+                    alt="Day 2 AutoCAD drawing activity"
+                    onclick="openImage(this.src)"
+                >
+                
+                  <img
+                    src="../assets/fusion2-2.jpeg"
+                    alt="Day 2 AutoCAD drawing activity"
+                    onclick="openImage(this.src)"
+                >
+
+
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I learned how to create basic geometric
+                    objects and became more comfortable with
+                    AutoCAD drawing commands.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- ================= DAY 3 ================= -->
+
+    <article class="day-card" id="day3">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>03</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Modify Commands
+                </h3>
+
+                <p>
+                    Editing, copying, moving and transforming objects.
+                     Using coordinates, object snaps and accurate geometry.
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned how existing objects can be
+                        modified without recreating the complete
+                        drawing.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        Practiced Move, Copy, Rotate, Mirror,
+                        Trim, Extend and Offset commands.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        AutoCAD Modify panel and command line.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Created drawings and modified their
+                        geometry using different modification
+                        commands.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 03 — Learning Image
+            </h3>
+
+            <div class="gallery">
+
+              
+                 <img
+                    src="../assets/fusion3.png"
+                    alt="Day 2 AutoCAD drawing activity"
+                    onclick="openImage(this.src)"
+                >
+                
+                 <img
+                    src="../assets/fusion3-1.jpeg"
+                    alt="Day 2 AutoCAD drawing activity"
+                    onclick="openImage(this.src)"
+                >
+                
+                 <img
+                    src="../assets/fusion3-2.jpeg"
+                    alt="Day 2 AutoCAD drawing activity"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I learned how to efficiently edit and
+                    transform existing objects using AutoCAD
+                    modification commands.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- ================= DAY 4 ================= -->
+
+    <article class="day-card" id="day4">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>04</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Precision Drawing
+                </h3>
+
+                <p>
+                    Using coordinates, object snaps and accurate geometry
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned the importance of accuracy
+                        while creating technical drawings.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        Practiced coordinates, Object Snap,
+                        Grid, Ortho and other precision tools.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        AutoCAD precision and drawing tools.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Created accurately positioned objects
+                        using coordinates and object snapping.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 04 — Learning Image
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/fusion4.jpeg"
+                    alt="Day 4 AutoCAD precision drawing"
+                    onclick="openImage(this.src)"
+                >
+               <img
+                    src="../assets/fusion4-1.png"
+                    alt="Day 4 AutoCAD precision drawing"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I understood how precision tools help in
+                    creating accurate and professional technical
+                    drawings also get to know about various shapes and all.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- ================= DAY 5 ================= -->
+
+    <article class="day-card" id="day5">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>05</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    make the design of nut and bolt
+                </h3>
+
+                <p>
+                    Organizing different elements using layers and properties
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned how to organize
+                        different elements in a CAD drawing to make a perfect drawing.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                       Created the nut and bolt design with the help of various tools,ectrude it , shape it .
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        fusion 360
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Organized a drawing using separate
+                        layers for different types of objects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 05 — Learning Image
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/fusion5.png"
+                    alt="Day 5 AutoCAD layers activity"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I learned how proper layer organization
+                    makes complex CAD drawings easier to manage
+                    and edit, the use of proper tools and etc.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- ================= DAY 6 ================= -->
+
+    <article class="day-card" id="day6">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>06</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Gear design and dyanamic motion
+                </h3>
+
+                <p>
+                    Adding dimensions, annotations and technical information
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned how dimensions and annotations
+                        communicate the measurements of a technical
+                        drawing.get to explore tool profilr,circular pattern of gear teeth
+                        andstting up motion link.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        make the motioned gear.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        AutoCAD Dimension and Annotation tools, fusion360.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        created the gear having motion.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 06 — Learning Image
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/fusion6.jpeg"
+                    alt="Day 6 AutoCAD dimensioning activity"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    i understoodgear tooth profile, circular patterning,assembly joint,rotational motion link.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- ================= DAY 7 ================= -->
+
+    <article class="day-card" id="day7">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>07</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Custom button design(push button)
+                </h3>
+
+                <p>
+                    Applying the complete learning to create a final technical drawing
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned how to combine different
+                        AutoCAD commands and techniques to
+                        complete a technical drawing.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Activities Performed</h4>
+
+                    <p>
+                        Applied drawing, modification, precision,
+                        layers and dimensioning concepts in the
+                        final project.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Tools Used</h4>
+
+                    <p>
+                        AutoCAD drawing, modify, layer,
+                        dimension and annotation tools.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Work</h4>
+
+                    <p>
+                        Developed a complete and organized
+                        technical drawing as the final outcome
+                        of the AutoCAD module.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 07 — Final Learning Image
+            </h3>
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/fusion7-1.png"
+                    alt="Day 7 final AutoCAD project"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/fusion7.jpeg"
+                    alt="Day 7 final AutoCAD project"
+                    onclick="openImage(this.src)"
+                >
+
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I completed the AutoCAD module with practical
+                    knowledge of creating, editing, organizing and
+                    dimensioning technical drawings.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- ================= PROJECT ================= -->
+
+<section class="section" id="project">
+
+    <div class="section-title">
+
+        <span>03 — PROJECT</span>
+
+        <h2>
+            My AutoCAD Project
+        </h2>
+
+        <p>
+            The final project allowed me to apply the concepts
+            learned throughout the seven-day AutoCAD module.
+        </p>
+
+    </div>
+
+
+    <div class="project">
+
+        <div class="project-image">
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/project3.jpeg"
+                    alt="My final AutoCAD project"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="project-content">
+
+            <span class="tag"
+                  style="color:#2563eb;
+                         border-color:#2563eb;">
+                FINAL CAD PROJECT
+            </span>
+
+            <h3>
+                My AutoCAD Technical Drawing
+            </h3>
+
+            <p>
+                This project represents the practical application
+                of the concepts I learned during my AutoCAD
+                learning journey.
+            </p>
+
+
+            <div class="skills">
+
+                <span>AutoCAD</span>
+
+                <span>2D CAD</span>
+
+                <span>Geometry</span>
+
+
+                <span>Dimensions</span>
+
+                <span>Technical Drawing</span>
+
+            </div>
+
+
+            <br>
+
+
+            <p>
+
+                <strong>My Contribution:</strong>
+
+                Created and organized the drawing using
+                AutoCAD commands, accurate geometry,
+                modification tools,dimensions.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LEARNING OUTCOMES ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <span>04 — FINAL OUTCOMES</span>
+
+        <h2>
+            What I Gained
+        </h2>
+
+    </div>
+
+
+    <div class="overview">
+
+        <div class="overview-card">
+
+            <h3>
+                CAD Skills
+            </h3>
+
+            <p>
+                Developed practical knowledge of AutoCAD
+                and computer-aided technical drawing.
+            </p>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Precision
+            </h3>
+
+            <p>
+                Improved my ability to create accurate
+                geometric drawings using coordinates
+                and precision tools.
+            </p>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Drawing Organization
+            </h3>
+
+            <p>
+                Learned how layers, properties and
+                annotations help organize technical drawings.
+            </p>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Project Experience
+            </h3>
+
+            <p>
+                Applied my learning to create a complete
+                AutoCAD technical drawing.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= REFLECTION ================= -->
+
+<section class="section" id="reflection">
+
+    <div class="reflection">
+
+        <span class="tag">
+            MY REFLECTION
+        </span>
+
+        <h2>
+            My AutoCAD Experience
+        </h2>
+
+        <p>
+            The AutoCAD module was an important part of my
+            Fablab learning journey. It introduced me to
+            computer-aided design and helped me understand
+            how technical drawings can be created digitally.
+        </p>
+
+        <br>
+
+        <p>
+            Starting with the AutoCAD interface helped me
+            understand the basic workflow of CAD software.
+            I gradually learned drawing commands, modification
+            tools, precision techniques, layers and dimensions.
+        </p>
+
+        <br>
+
+        <p>
+            The practical exercises improved my accuracy,
+            visualization skills and confidence in creating
+            technical drawings.
+        </p>
+
+        <br>
+
+        <p>
+            By completing the final project, I was able to
+            combine the concepts learned throughout the
+            seven-day module into one organized CAD drawing.
+        </p>
+
+        <br>
+
+        <p>
+
+            <strong>
+                ✦ This module helped me develop practical
+                CAD skills and a better understanding of
+                technical design.
+            </strong>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LIGHTBOX ================= -->
+
+<div class="lightbox"
+     id="lightbox"
+     onclick="closeImage()">
+
+    <span class="close">
+        ×
+    </span>
+
+    <img
+        id="lightboxImage"
+        src=""
+        alt="Enlarged AutoCAD learning image"
+    >
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 Akshada Santosh Ambatkar
+    </p>
+
+    <p>
+        Fablab Engineering Learning Journey
+    </p>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+    /* =========================
+       OPEN / CLOSE DAY
+    ========================= */
+
+    function toggleDay(header) {
+
+        const card = header.parentElement;
+
+        card.classList.toggle("active");
+
+    }
+
+
+    /* =========================
+       IMAGE LIGHTBOX
+    ========================= */
+
+    function openImage(imageSource) {
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        const image =
+            document.getElementById("lightboxImage");
+
+        image.src = imageSource;
+
+        lightbox.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+    }
+
+
+    function closeImage() {
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        lightbox.classList.remove("active");
+
+        document.body.style.overflow = "auto";
+    }
+
+
+    /* =========================
+       ESC KEY CLOSE
+    ========================= */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Escape") {
+
+                closeImage();
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

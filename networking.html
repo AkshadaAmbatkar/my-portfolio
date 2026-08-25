@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Akshada's Networking Fablab Learning Journey">
+
+    <title>Networking | Akshada Fablab Journey</title>
+
+
+    <style>
+
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(23, 32, 51, 0.96);
+            backdrop-filter: blur(10px);
+
+            color: white;
+            padding: 18px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 20px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+
+            min-height: 650px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 70px 8%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(15, 23, 42, 0.92),
+                    rgba(37, 99, 235, 0.85)
+                ),
+                url("../assets/networking/networking-main.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .tag {
+            display: inline-block;
+
+            padding: 8px 16px;
+
+            border: 1px solid rgba(255,255,255,0.4);
+
+            border-radius: 50px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+
+            font-size: clamp(45px, 7vw, 85px);
+
+            line-height: 1.05;
+
+            margin: 25px 0;
+
+            letter-spacing: -3px;
+        }
+
+        .hero p {
+
+            max-width: 750px;
+
+            font-size: 20px;
+
+            color: #dbeafe;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .button {
+
+            display: inline-block;
+
+            padding: 14px 25px;
+
+            background: #ffffff;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            margin-right: 10px;
+        }
+
+        .button:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .button.blue {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        /* =========================
+           HERO INFO
+        ========================= */
+
+        .hero-info {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-top: 40px;
+        }
+
+        .info-box {
+
+            background: rgba(255,255,255,0.12);
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            backdrop-filter: blur(10px);
+
+            padding: 18px 25px;
+
+            border-radius: 12px;
+        }
+
+        .info-box strong {
+
+            display: block;
+
+            font-size: 12px;
+
+            color: #bfdbfe;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+
+            padding: 90px 8%;
+
+            max-width: 1400px;
+
+            margin: auto;
+        }
+
+        .section-title {
+
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+
+            color: #2563eb;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+
+            font-size: 42px;
+
+            margin-top: 8px;
+        }
+
+        .section-title p {
+
+            max-width: 700px;
+
+            color: #647084;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================
+           OVERVIEW
+        ========================= */
+
+        .overview {
+
+            display: grid;
+
+            grid-template-columns: 1.3fr 0.7fr;
+
+            gap: 30px;
+        }
+
+        .overview-card {
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 40px rgba(0,0,0,0.07);
+
+            border: 1px solid #e5e7eb;
+        }
+
+        .overview-card h3 {
+
+            margin-bottom: 15px;
+
+            font-size: 23px;
+        }
+
+        .overview-card p {
+
+            color: #647084;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           SKILL TAGS
+        ========================= */
+
+        .skills {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+        .skills span {
+
+            padding: 8px 14px;
+
+            background: #eef4ff;
+
+            color: #2563eb;
+
+            border-radius: 50px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           7 DAY TIMELINE
+        ========================= */
+
+        .timeline {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(7, 1fr);
+
+            gap: 8px;
+
+            margin: 40px 0;
+        }
+
+        .timeline a {
+
+            text-decoration: none;
+
+            text-align: center;
+
+            padding: 15px 5px;
+
+            background: white;
+
+            color: #172033;
+
+            border-radius: 10px;
+
+            border: 1px solid #e5e7eb;
+
+            transition: 0.3s;
+        }
+
+        .timeline a:hover {
+
+            background: #2563eb;
+
+            color: white;
+
+            transform: translateY(-5px);
+        }
+
+        .timeline strong {
+
+            display: block;
+
+            font-size: 20px;
+        }
+
+        .timeline small {
+
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           DAY CARD
+        ========================= */
+
+        .day-card {
+
+            background: white;
+
+            margin-bottom: 30px;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            border: 1px solid #e5e7eb;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.06);
+
+            transition: 0.3s;
+        }
+
+        .day-card:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.1);
+        }
+
+
+        /* =========================
+           DAY HEADER
+        ========================= */
+
+        .day-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            padding: 30px;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172033,
+                    #263b63
+                );
+
+            color: white;
+        }
+
+        .day-number {
+
+            min-width: 80px;
+
+            height: 80px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            background: #2563eb;
+
+            font-weight: bold;
+        }
+
+        .day-number small {
+
+            font-size: 10px;
+        }
+
+        .day-number strong {
+
+            font-size: 28px;
+
+            line-height: 1;
+        }
+
+        .day-title {
+
+            flex: 1;
+        }
+
+        .day-title h3 {
+
+            font-size: 25px;
+
+            margin-bottom: 5px;
+        }
+
+        .day-title p {
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+        }
+
+        .arrow {
+
+            font-size: 25px;
+
+            transition: 0.3s;
+        }
+
+        .day-card.active .arrow {
+
+            transform: rotate(180deg);
+        }
+
+
+        /* =========================
+           DAY CONTENT
+        ========================= */
+
+        .day-content {
+
+            display: none;
+
+            padding: 35px;
+        }
+
+        .day-card.active .day-content {
+
+            display: block;
+
+            animation: showContent 0.4s ease;
+        }
+
+        @keyframes showContent {
+
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =========================
+           DAY GRID
+        ========================= */
+
+        .day-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 35px;
+        }
+
+        .learning-box {
+
+            padding: 22px;
+
+            background: #f7f9fc;
+
+            border-radius: 15px;
+
+            border-left: 4px solid #2563eb;
+        }
+
+        .learning-box h4 {
+
+            color: #2563eb;
+
+            margin-bottom: 8px;
+        }
+
+        .learning-box p {
+
+            color: #647084;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           DAY IMAGE GALLERY
+        ========================= */
+
+        .gallery-title {
+
+            margin-bottom: 15px;
+
+            font-size: 18px;
+        }
+
+        .gallery {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+        }
+
+        .gallery img {
+
+            width: 100%;
+
+            height: 220px;
+
+            object-fit: cover;
+
+            border-radius: 14px;
+
+            cursor: pointer;
+
+            transition: 0.4s;
+        }
+
+        .gallery img:hover {
+
+            transform: scale(1.03);
+
+            filter: brightness(0.85);
+        }
+
+
+        /* =========================
+           LEARNING OUTCOME
+        ========================= */
+
+        .outcome {
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            background: #eef4ff;
+
+            border-radius: 15px;
+        }
+
+        .outcome h4 {
+
+            color: #2563eb;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           PROJECT
+        ========================= */
+
+        .project {
+
+            display: flex;
+
+            width: 100%;
+
+            min-height: 490px;
+
+            background: white;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 50px rgba(20, 30, 50, 0.10);
+        }
+
+        .project-image {
+
+            width: 50%;
+
+            min-height: 490px;
+
+            overflow: hidden;
+
+            border-radius: 24px 0 0 24px;
+
+            display: flex;
+
+            align-items: stretch;
+
+            justify-content: stretch;
+        }
+
+        .project-image .gallery {
+
+            width: 100%;
+
+            height: 100%;
+
+            display: block;
+        }
+
+        .project-image .gallery img {
+
+            width: 100%;
+
+            height: 100%;
+
+            min-height: 490px;
+
+            display: block;
+
+            object-fit: contain;
+
+            object-position: center;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.4s ease;
+        }
+
+        .project-image .gallery img:hover {
+
+            transform: scale(1.03);
+        }
+
+        .project-content {
+
+            width: 50%;
+
+            padding: 70px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+        .project-content h3 {
+
+            font-size: 30px;
+
+            margin: 15px 0;
+        }
+
+        .project-content p {
+
+            color: #647084;
+        }
+
+
+        /* =========================
+           REFLECTION
+        ========================= */
+
+        .reflection {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #172033,
+                    #263b63
+                );
+
+            color: white;
+
+            padding: 50px;
+
+            border-radius: 25px;
+        }
+
+        .reflection h2 {
+
+            font-size: 35px;
+
+            margin: 15px 0;
+        }
+
+        .reflection p {
+
+            color: #cbd5e1;
+
+            max-width: 900px;
+        }
+
+
+        /* =========================
+           LIGHTBOX
+        ========================= */
+
+        .lightbox {
+
+            display: none;
+
+            position: fixed;
+
+            z-index: 5000;
+
+            inset: 0;
+
+            background: rgba(0,0,0,0.9);
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px;
+        }
+
+        .lightbox.active {
+
+            display: flex;
+        }
+
+        .lightbox img {
+
+            max-width: 90%;
+
+            max-height: 85vh;
+
+            border-radius: 10px;
+        }
+
+        .close {
+
+            position: absolute;
+
+            top: 20px;
+
+            right: 30px;
+
+            color: white;
+
+            font-size: 45px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            padding: 40px;
+
+            background: #111827;
+
+            color: #9ca3af;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 900px) {
+
+            nav {
+                display: none;
+            }
+
+            .overview,
+            .project {
+                grid-template-columns: 1fr;
+            }
+
+            .project {
+                flex-direction: column;
+            }
+
+            .project-image,
+            .project-content {
+                width: 100%;
+            }
+
+            .timeline {
+
+                grid-template-columns:
+                    repeat(4, 1fr);
+            }
+
+            .gallery {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .hero {
+
+                padding: 60px 6%;
+            }
+
+            .section {
+
+                padding: 60px 6%;
+            }
+
+            .hero h1 {
+
+                font-size: 45px;
+            }
+
+            .day-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .day-header {
+
+                padding: 20px;
+            }
+
+            .day-number {
+
+                min-width: 60px;
+
+                height: 60px;
+            }
+
+            .day-title h3 {
+
+                font-size: 19px;
+            }
+
+            .project-content {
+
+                padding: 35px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+    <h2>Akshada | Fablab</h2>
+
+    <nav>
+
+        <a href="#overview">Overview</a>
+
+        <a href="#journey">Journey</a>
+
+        <a href="#project">Project</a>
+
+        <a href="#reflection">Reflection</a>
+
+        <a href="index.html">Portfolio</a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">
+            FABLAB MODULE
+        </span>
+
+        <h1>
+            Networking
+        </h1>
+
+        <p>
+            A complete documentation of my 7-day networking
+            learning journey — from data communication and
+            computer networks to protocols, network devices,
+            WebSocket and WebRTC.
+        </p>
+
+        <a href="#journey" class="button">
+            Explore My Journey ↓
+        </a>
+
+        <a href="index.html" class="button blue">
+            ← Back to Portfolio
+        </a>
+
+
+        <div class="hero-info">
+
+            <div class="info-box">
+
+                <strong>Duration</strong>
+
+                7 Days
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Topics</strong>
+
+                Networking • Protocols • Web
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Focus</strong>
+
+                Computer Networking
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= OVERVIEW ================= -->
+
+<section class="section" id="overview">
+
+    <div class="section-title">
+
+        <span>01 — MODULE OVERVIEW</span>
+
+        <h2>
+            My Networking Learning Journey
+        </h2>
+
+        <p>
+            This module introduced me to the fundamentals of
+            data communication, computer networks, networking
+            devices, protocols and real-time web communication.
+        </p>
+
+    </div>
+
+
+    <div class="overview">
+
+        <div class="overview-card">
+
+            <h3>
+                What I Explored
+            </h3>
+
+            <p>
+                I started by understanding the basics of data
+                communication and how information is transmitted
+                between different devices.
+            </p>
+
+            <p>
+                I then explored computer networks, network types,
+                topologies and networking devices such as hubs,
+                switches and routers.
+            </p>
+
+            <p>
+                I learned the OSI model, important networking
+                protocols, HTTP, IP addressing, DHCP, DNS, ARP
+                and ICMP.
+            </p>
+
+            <p>
+                Finally, I explored modern real-time communication
+                concepts such as WebSocket and WebRTC and discussed
+                possible networking project ideas.
+            </p>
+
+            <div class="skills">
+
+                <span>Data Communication</span>
+
+                <span>Computer Networks</span>
+
+                <span>OSI Model</span>
+
+                <span>Protocols</span>
+
+                <span>IP Addressing</span>
+
+                <span>WebSocket</span>
+
+                <span>WebRTC</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Module Goals
+            </h3>
+
+            <p>
+                ✓ Understand data communication
+            </p>
+
+            <p>
+                ✓ Learn computer networking basics
+            </p>
+
+            <p>
+                ✓ Understand network topologies
+            </p>
+
+            <p>
+                ✓ Study networking devices
+            </p>
+
+            <p>
+                ✓ Understand OSI model and protocols
+            </p>
+
+            <p>
+                ✓ Learn IP, DHCP and DNS
+            </p>
+
+            <p>
+                ✓ Explore WebSocket and WebRTC
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= TIMELINE ================= -->
+
+<section class="section" id="journey">
+
+    <div class="section-title">
+
+        <span>02 — LEARNING TIMELINE</span>
+
+        <h2>
+            My 7-Day Networking Progress
+        </h2>
+
+        <p>
+            Click on a day to jump directly to its
+            detailed learning record.
+        </p>
+
+    </div>
+
+
+    <div class="timeline">
+
+        <a href="#day1">
+            <strong>01</strong>
+            <small>Data Communication</small>
+        </a>
+
+        <a href="#day2">
+            <strong>02</strong>
+            <small>Networks</small>
+        </a>
+
+        <a href="#day3">
+            <strong>03</strong>
+            <small>Devices</small>
+        </a>
+
+        <a href="#day4">
+            <strong>04</strong>
+            <small>OSI & Protocols</small>
+        </a>
+
+        <a href="#day5">
+            <strong>05</strong>
+            <small>HTTP & IP</small>
+        </a>
+
+        <a href="#day6">
+            <strong>06</strong>
+            <small>ARP & ICMP</small>
+        </a>
+
+        <a href="#day7">
+            <strong>07</strong>
+            <small>WebSocket</small>
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= DAY 1 ================= -->
+
+    <article class="day-card active" id="day1">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>01</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Data Communication
+                </h3>
+
+                <p>
+                    Understanding the basics of communication and data transmission
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned the meaning and basic concept
+                        of data communication and how information
+                        is exchanged between devices.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Topics Covered</h4>
+
+                    <p>
+                        Meaning and basics of data communication,
+                        components of data communication and
+                        data transmission.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Characteristics</h4>
+
+                    <p>
+                        I studied important characteristics of
+                        data communication such as delivery,
+                        accuracy, timeliness and jitter.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Understanding</h4>
+
+                    <p>
+                        I understood how sender, receiver,
+                        message, transmission medium and
+                        protocols work together during communication.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 01 — Learning Images
+            </h3>
+
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/net1.png"
+                    alt="Day 1 Data Communication learning"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/net1-1.png"
+                    alt="Day 1 Data Communication learning"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/net1-3.png"
+                    alt="Day 1 Data Communication learning"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/net1-4.png"
+                    alt="Day 1 Data Communication learning"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I developed a basic understanding of how
+                    data is communicated between different
+                    devices and the factors that affect
+                    successful communication.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 2 ================= -->
+
+    <article class="day-card" id="day2">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>02</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Computer Networks
+                </h3>
+
+                <p>
+                    Understanding networks, their need and different types
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>What I Learned</h4>
+
+                    <p>
+                        I learned what a computer network is
+                        and how multiple devices communicate
+                        and share information.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Need for Networking</h4>
+
+                    <p>
+                        I understood how networking helps
+                        devices share data, resources,
+                        information and services.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Types of Networks</h4>
+
+                    <p>
+                        I studied PAN, LAN, MAN and WAN
+                        and understood their different
+                        coverage areas and applications.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Understanding</h4>
+
+                    <p>
+                        I explored how networks are used in
+                        homes, colleges, offices and across
+                        large geographical areas.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 02 — Learning Images
+            </h3>
+
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/net2.png"
+                    alt="Day 2 Computer Networks learning"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I understood the purpose of computer
+                    networking and became familiar with
+                    PAN, LAN, MAN and WAN.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 3 ================= -->
+
+    <article class="day-card" id="day3">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>03</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    Network Topologies & Devices
+                </h3>
+
+                <p>
+                    Understanding network structures and networking devices
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>Network Topologies</h4>
+
+                    <p>
+                        I learned about different network
+                        arrangements used to connect devices
+                        in a network.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Types of Topologies</h4>
+
+                    <p>
+                        I studied Bus, Star, Ring, Mesh
+                        and Hybrid topologies.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Networking Devices</h4>
+
+                    <p>
+                        I learned about Hub, Switch and Router
+                        and their roles in computer networks.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Understanding</h4>
+
+                    <p>
+                        I compared different topologies and
+                        understood how networking devices
+                        help devices communicate.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 03 — Learning Images
+            </h3>
+
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/net3.png"
+                    alt="Day 3 Network Topologies and Devices"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/net3-1.png"
+                    alt="Day 3 Network Topologies and Devices"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I learned how different network topologies
+                    organize connections and understood the
+                    basic functions of Hub, Switch and Router.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 4 ================= -->
+
+    <article class="day-card" id="day4">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>04</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    OSI Model & Network Protocols
+                </h3>
+
+                <p>
+                    Exploring the seven OSI layers and the importance of protocols
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>Introduction to OSI Model</h4>
+
+                    <p>
+                        I learned about the OSI model and
+                        why networking communication is
+                        divided into different layers.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Seven Layers</h4>
+
+                    <p>
+                        I studied the seven layers:
+                        Physical, Data Link, Network,
+                        Transport, Session, Presentation
+                        and Application.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Layer Functions</h4>
+
+                    <p>
+                        I explored the basic function and
+                        responsibility of each OSI layer
+                        during communication.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Network Protocols</h4>
+
+                    <p>
+                        I learned what network protocols are
+                        and why standard communication rules
+                        are important for networks.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 04 — Learning Images
+            </h3>
+
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/net4.png"
+                    alt="Day 4 OSI Model learning"
+                    onclick="openImage(this.src)"
+                >
+                
+                <img
+                    src="../assets/net4-1.png"
+                    alt="Day 4 OSI Model learning"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/net4-2.png"
+                    alt="Day 4 OSI Model learning"
+                    onclick="openImage(this.src)"
+                >
+
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I understood the seven-layer structure
+                    of the OSI model and the importance of
+                    protocols in enabling communication.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 5 ================= -->
+
+    <article class="day-card" id="day5">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>05</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    HTTP, IP, DHCP & DNS
+                </h3>
+
+                <p>
+                    Understanding web communication and network addressing
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>HTTP</h4>
+
+                    <p>
+                        I learned the basics of HTTP and
+                        how it is used for communication
+                        between clients and servers.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>HTTP Methods</h4>
+
+                    <p>
+                        I studied GET, POST, PUT and DELETE
+                        methods and their basic purposes
+                        in web communication.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>IP Addresses</h4>
+
+                    <p>
+                        I learned about IP addresses and
+                        studied the difference between
+                        IPv4 and IPv6.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>DHCP & DNS</h4>
+
+                    <p>
+                        I learned the basic purpose of DHCP
+                        for network configuration and DNS
+                        for resolving domain names.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 05 — Learning Images
+            </h3>
+
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/net5.png"
+                    alt="Day 5 HTTP IP DHCP DNS learning"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/net5-1.png"
+                    alt="Day 5 HTTP IP DHCP DNS learning"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/net5-2.png"
+                    alt="Day 5 HTTP IP DHCP DNS learning"
+                    onclick="openImage(this.src)"
+                >
+                <img
+                    src="../assets/net5-3.png"
+                    alt="Day 5 HTTP IP DHCP DNS learning"
+                    onclick="openImage(this.src)"
+                >
+                
+                 <img
+                    src="../assets/net5-5.png"
+                    alt="Day 5 HTTP IP DHCP DNS learning"
+                    onclick="openImage(this.src)"
+                >
+                 <img
+                    src="../assets/net5-6.png"
+                    alt="Day 5 HTTP IP DHCP DNS learning"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I understood the basics of web requests,
+                    IP addressing and the roles of DHCP and
+                    DNS in network communication.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 6 ================= -->
+
+    <article class="day-card" id="day6">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>06</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    ARP, ICMP & Revision
+                </h3>
+
+                <p>
+                    Understanding important network protocols and revising previous concepts
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>ARP</h4>
+
+                    <p>
+                        I learned what Address Resolution
+                        Protocol is and how it is used to
+                        associate an IP address with a
+                        MAC address.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>ICMP</h4>
+
+                    <p>
+                        I learned the purpose of ICMP and
+                        how it is used for network diagnostic
+                        and control messages.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Revision</h4>
+
+                    <p>
+                        I revised data communication,
+                        networks, topologies, devices,
+                        OSI model and protocols.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Practical Understanding</h4>
+
+                    <p>
+                        I connected the concepts learned
+                        throughout the module and understood
+                        how different networking concepts
+                        work together.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 06 — Learning Images
+            </h3>
+
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/net6.png"
+                    alt="Day 6 ARP ICMP revision"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I understood the basic functions of ARP
+                    and ICMP and revised the major networking
+                    concepts covered during the previous days.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- ================= DAY 7 ================= -->
+
+    <article class="day-card" id="day7">
+
+        <div class="day-header"
+             onclick="toggleDay(this)">
+
+            <div class="day-number">
+
+                <small>DAY</small>
+
+                <strong>07</strong>
+
+            </div>
+
+            <div class="day-title">
+
+                <h3>
+                    WebSocket, WebRTC & Project Discussion
+                </h3>
+
+                <p>
+                    Exploring real-time communication and networking project ideas
+                </p>
+
+            </div>
+
+            <div class="arrow">
+                ↓
+            </div>
+
+        </div>
+
+
+        <div class="day-content">
+
+            <div class="day-grid">
+
+                <div class="learning-box">
+
+                    <h4>WebSocket</h4>
+
+                    <p>
+                        I learned what WebSocket is and
+                        how it supports continuous,
+                        two-way communication between
+                        a client and server.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>WebRTC</h4>
+
+                    <p>
+                        I explored Web Real-Time Communication
+                        and its role in enabling real-time
+                        communication between devices.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Project Ideas</h4>
+
+                    <p>
+                        I discussed possible networking
+                        projects and explored how networking
+                        concepts can be applied to real-world
+                        applications.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <h4>Project Discussion</h4>
+
+                    <p>
+                        I discussed ideas for a networking
+                        project involving modern web
+                        communication technologies.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="gallery-title">
+                📸 Day 07 — Learning Images
+            </h3>
+
+
+            <div class="gallery">
+
+                <img
+                    src="../assets/net7.png"
+                    alt="Day 7 WebSocket and WebRTC learning"
+                    onclick="openImage(this.src)"
+                >
+
+            </div>
+
+
+            <div class="outcome">
+
+                <h4>
+                    Learning Outcome
+                </h4>
+
+                <p>
+                    I gained an introduction to modern
+                    real-time communication concepts and
+                    understood how networking knowledge can
+                    be applied to web-based projects.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+
+<!-- ================= PROJECT ================= -->
+
+<section class="section" id="project">
+
+    <div class="section-title">
+
+        <span>03 — PROJECT DISCUSSION</span>
+
+        <h2>
+            My Networking Project
+        </h2>
+
+        <p>
+            Applying networking concepts through a
+            practical web-based project.
+        </p>
+
+    </div>
+
+
+    <div class="project">
+
+        <div class="project-image">
+
+            <span class="gallery">
+
+                <img
+                    src="../assets/networking/project1.png"
+                    alt="Networking project"
+                    onclick="openImage(this.src)"
+                >
+
+            </span>
+
+        </div>
+
+
+        <div class="project-content">
+
+            <span class="tag"
+                  style="background:#eef4ff;
+                         color:#2563eb;
+                         border:none;">
+                NETWORKING PROJECT
+            </span>
+
+            <h3>
+                Fablab Community Web Platform
+            </h3>
+
+            <p>
+                The project discussion focused on developing
+                a community-based web platform for Fablab
+                students and members.
+            </p>
+
+            <br>
+
+            <p>
+                The platform can be designed to allow members
+                to share information, communicate and
+                collaborate through a web-based interface.
+            </p>
+
+            <div class="skills">
+
+                <span>HTML</span>
+
+                <span>CSS</span>
+
+                <span>JavaScript</span>
+
+                <span>WebSocket</span>
+
+                <span>WebRTC</span>
+
+                <span>Networking</span>
+
+            </div>
+
+            <br>
+
+            <p>
+                <strong>My Contribution:</strong>
+                Understanding networking concepts and
+                exploring how WebSocket and WebRTC can
+                be used in a practical web project.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LEARNING OUTCOMES ================= -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <span>04 — FINAL OUTCOMES</span>
+
+        <h2>
+            What I Gained
+        </h2>
+
+    </div>
+
+
+    <div class="overview">
+
+        <div class="overview-card">
+
+            <h3>
+                Networking Fundamentals
+            </h3>
+
+            <p>
+                Developed a basic understanding of data
+                communication, computer networks and
+                network types.
+            </p>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Network Architecture
+            </h3>
+
+            <p>
+                Learned network topologies, networking
+                devices and the seven-layer OSI model.
+            </p>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Network Protocols
+            </h3>
+
+            <p>
+                Explored HTTP, IP, DHCP, DNS, ARP and
+                ICMP and understood their basic roles.
+            </p>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <h3>
+                Real-Time Communication
+            </h3>
+
+            <p>
+                Gained an introduction to WebSocket,
+                WebRTC and their use in modern
+                web-based communication.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= REFLECTION ================= -->
+
+<section class="section" id="reflection">
+
+    <div class="reflection">
+
+        <span class="tag">
+            MY REFLECTION
+        </span>
+
+        <h2>
+            My Networking Experience
+        </h2>
+
+        <p>
+            The Networking module helped me understand
+            how devices communicate and how information
+            travels across networks.
+        </p>
+
+        <br>
+
+        <p>
+            Starting with data communication gave me
+            a foundation for understanding computer
+            networks. I then explored network types,
+            topologies, devices and the OSI model.
+        </p>
+
+        <br>
+
+        <p>
+            Learning protocols such as HTTP, IP, DHCP,
+            DNS, ARP and ICMP helped me understand
+            how different parts of a network communicate.
+        </p>
+
+        <br>
+
+        <p>
+            Finally, exploring WebSocket and WebRTC
+            introduced me to modern real-time
+            communication technologies and their
+            potential applications in networking projects.
+        </p>
+
+        <br>
+
+        <p>
+            <strong>
+                ✦ This module improved my understanding
+                of networking and gave me a foundation
+                for developing network-based projects.
+            </strong>
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LIGHTBOX ================= -->
+
+<div class="lightbox"
+     id="lightbox"
+     onclick="closeImage()">
+
+    <span class="close">
+        ×
+    </span>
+
+    <img
+        id="lightboxImage"
+        src=""
+        alt="Enlarged networking learning image"
+    >
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 Akshada Santosh Ambatkar
+    </p>
+
+    <p>
+        Fablab Engineering Learning Journey
+    </p>
+
+</footer>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    /* =========================
+       OPEN / CLOSE DAY
+    ========================= */
+
+    function toggleDay(header) {
+
+        const card = header.parentElement;
+
+        card.classList.toggle("active");
+
+    }
+
+
+    /* =========================
+       IMAGE LIGHTBOX
+    ========================= */
+
+    function openImage(imageSource) {
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        const image =
+            document.getElementById("lightboxImage");
+
+        image.src = imageSource;
+
+        lightbox.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    function closeImage() {
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        lightbox.classList.remove("active");
+
+        document.body.style.overflow = "auto";
+
+    }
+
+
+    /* =========================
+       ESC KEY CLOSE
+    ========================= */
+
+    document.addEventListener(
+
+        "keydown",
+
+        function(event) {
+
+            if (event.key === "Escape") {
+
+                closeImage();
+
+            }
+
+        }
+
+    );
+
+</script>
+
+
+</body>
+
+</html>
